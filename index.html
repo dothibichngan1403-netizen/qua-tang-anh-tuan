@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Món Quà Thân Thương Gửi Tặng Anh Tuấn | Lê Tuấn</title>
+  <meta name="description" content="Món quà gửi tặng đến Anh Tuấn - Chúc Anh Tuấn sức khoẻ và thành công _ Ngân Đỗ _ 0902.65.2225" />
+
+  <!-- Phông chữ hỗ trợ đầy đủ dấu tiếng Việt: Cormorant Garamond & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Âm nhạc chủ đạo: Thời thanh niên sôi nổi (Bản tiếng Nga gốc - Песня о тревожной молодости) -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="./assets/audio/thoi-thanh-nien-soi-noi-russian.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ======================================================================
+       THIỆP MỞ ĐẦU (WELCOME OVERLAY — CÂN BẰNG ĐỐI XỨNG)
+       ====================================================================== -->
+  <div id="welcomeOverlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-seal">Trân Trọng Kính Tặng</div>
+
+      <div class="welcome-avatar-ring">
+        <img src="./assets/images/avatar.jpg" alt="Chân dung Anh Lê Tuấn" />
+      </div>
+
+      <h1 id="welcomeTitle" class="welcome-title">Thân Gửi Anh Tuấn</h1>
+      <p class="welcome-subtitle">
+        Một ấn phẩm kỷ niệm nhỏ mang theo giai điệu <em>“Thời thanh niên sôi nổi”</em> ngân vang từ ký ức Odessa —
+        gửi trao đến Anh niềm trân quý, sức khỏe dồi dào và những hành trình luôn rạng rỡ.
+      </p>
+
+      <div class="welcome-music-note" aria-label="Nhạc nền tiếng Nga">
+        <span>♪</span>
+        <span>Песня о тревожной молодости — Thời thanh niên sôi nổi</span>
+      </div>
+
+      <div>
+        <button id="btnOpenGift" class="btn-open-gift" type="button">
+          <span>✦</span>
+          <span>Chạm Để Mở Món Quà</span>
+          <span>✦</span>
+        </button>
+      </div>
+
+      <p class="welcome-from">Ngân Đỗ trân trọng gửi tặng • 6 Trang Lộc Đại Cát</p>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       THANH ĐIỀU HƯỚNG & TRỢ NĂNG ĐA THIẾT BỊ
+       ====================================================================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <button id="btnBrandHome" class="brand-mark" type="button" aria-label="Về Trang 1">
+        <span class="brand-monogram">LT</span>
+        <span class="brand-text-wrap">
+          <span class="brand-name">Anh Lê Tuấn</span>
+          <span class="brand-sub">6 Trang Lộc Quà Tặng</span>
+        </span>
+      </button>
+
+      <nav class="page-stepper" aria-label="Điều hướng 6 Trang Lộc">
+        <button class="step-btn is-active" type="button" data-step="1" aria-label="Trang 1: Chào Đón" aria-current="page">1</button>
+        <button class="step-btn" type="button" data-step="2" aria-label="Trang 2: Dấu Ấn & Hành Trình">2</button>
+        <button class="step-btn" type="button" data-step="3" aria-label="Trang 3: Nhiệt Huyết & Năng Lượng">3</button>
+        <button class="step-btn" type="button" data-step="4" aria-label="Trang 4: Khoảnh Khắc Đáng Nhớ">4</button>
+        <button class="step-btn" type="button" data-step="5" aria-label="Trang 5: Lời Chúc Tri Ân">5</button>
+        <button class="step-btn" type="button" data-step="6" aria-label="Trang 6: Kết Nối Facebook">6</button>
+      </nav>
+
+      <div class="utility-controls">
+        <button id="btnFontDown" class="util-btn" type="button" title="Giảm cỡ chữ" aria-label="Giảm cỡ chữ">A-</button>
+        <button id="btnFontUp" class="util-btn" type="button" title="Tăng cỡ chữ" aria-label="Tăng cỡ chữ">A+</button>
+        <button id="btnMusicToggle" class="util-btn" type="button" title="Bật hoặc tắt nhạc nền tiếng Nga" aria-pressed="false">
+          <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="musicLabel">Bật nhạc</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       SÂN KHẤU 4D — 6 TRANG LỘC CHUẨN KIẾN TRÚC TRUYỀN THỐNG
+       ====================================================================== -->
+  <main id="bookStage" class="book-stage">
+
+    <!-- TRANG 1 — CHÀO ĐÓN & CHÂN DUNG TỎA SÁNG (CÂN BẰNG ĐỐI XỨNG) -->
+    <section class="loc-page is-active" data-page="1" aria-label="Trang 1: Chào Đón và Chân Dung Tỏa Sáng">
+      <article class="editorial-sheet hero-sheet">
+        <div class="hero-cover-band">
+          <img src="./assets/images/cover.jpg" alt="Hàng cây nắng vàng kỷ niệm bên gia đình của Anh Tuấn" />
+          <div class="hero-cover-scrim"></div>
+        </div>
+
+        <div class="hero-portrait-anchor">
+          <div class="hero-avatar-medal">
+            <img src="./assets/images/avatar.jpg" alt="Ảnh đại diện Anh Lê Tuấn" />
+          </div>
+
+          <div class="eyebrow is-centered">Trang Lộc 01 • Chào Đón &amp; Chân Dung Tỏa Sáng</div>
+          <h1 class="display-h1">Trân Trọng Gửi Tặng Anh Tuấn</h1>
+          <div class="gold-rule is-centered"></div>
+
+          <div class="hero-meta-pills">
+            <span class="meta-pill">✦ Danh xưng: Anh Lê Tuấn</span>
+            <span class="meta-pill">✦ Quê hương: Hải Phòng</span>
+            <span class="meta-pill">✦ ĐHTH Quốc gia Odessa (OGU • 1990)</span>
+            <span class="meta-pill">✦ TP. Hồ Chí Minh</span>
+          </div>
+
+          <blockquote class="pull-quote" style="max-width: 720px; text-align: left;">
+            “Thà một phút huy hoàng rồi chợt tối,<br />
+            Còn hơn buồn le lói suốt trăm năm!”
+          </blockquote>
+
+          <div class="body-copy hero-intro-text">
+            <p>
+              Có những con người mà chỉ cần gặp gỡ, trò chuyện hay dõi theo từng dòng chia sẻ bình dị mỗi ngày,
+              ta liền cảm nhận được một nguồn lửa ấm áp và hào sảng luôn bừng sáng. Ở <strong>Anh Lê Tuấn</strong>,
+              đó là sự hòa quyện đáng quý giữa chiều sâu tri thức của một người con đất Cảng từng tu nghiệp nơi
+              Odessa, với trái tim chân thành, lạc quan và hết lòng vì gia đình, bằng hữu.
+            </p>
+            <p>
+              Mời Anh nhẹ nhàng lật mở từng trang lộc trong món quà nhỏ này — cùng lắng nghe giai điệu tiếng Nga
+              bất hủ <em>“Песня о тревожной молодости”</em> để những ký ức thanh xuân rực rỡ và nguồn năng lượng
+              tốt đẹp hôm nay cùng hòa nhịp.
+            </p>
+          </div>
+
+          <button class="btn-primary-gold" type="button" data-go-page="2">
+            <span>Khám Phá Hành Trình Của Anh</span>
+            <span>→</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRANG 2 — DẤU ẤN & HÀNH TRÌNH TRƯỞNG THÀNH (BẤT ĐỐI XỨNG 61.8% : 38.2%) -->
+    <section class="loc-page" data-page="2" aria-label="Trang 2: Dấu Ấn và Hành Trình Trưởng Thành" aria-hidden="true">
+      <article class="editorial-sheet">
+        <div class="golden-split">
+          <div class="split-copy">
+            <div class="eyebrow">Trang Lộc 02 • Dấu Ấn &amp; Hành Trình</div>
+            <h2 class="page-h2">Bản Lĩnh Từ Đất Cảng Đến Miền Ký Ức Odessa</h2>
+            <div class="gold-rule"></div>
+
+            <div class="body-copy">
+              <p>
+                Mang trong mình khí chất thẳng thắn, hào sảng của người con quê hương <strong>Hải Phòng</strong>,
+                từ mái trường <strong>THPT Lương Văn Can</strong> cho đến bước ngoặt tháng 8 năm 1990 khi đặt chân
+                tới <strong>Đại học Tổng hợp Quốc gia Odessa (OGU)</strong> theo đuổi ngành <em>Ngôn ngữ học (Linguistics)</em>,
+                hành trình trưởng thành của <strong>Anh Tuấn</strong> luôn in đậm tinh thần học hỏi bền bỉ và trái tim rộng mở với thế giới.
+              </p>
+              <p>
+                Những năm tháng tuổi trẻ nơi thành phố cảng Odessa bên bờ Biển Đen đã tôi luyện nên một phong thái
+                vừa điềm đạm, sâu sắc, vừa đậm chất lãng tử và giàu tình cảm. Giữa nhịp sống hiện đại tại
+                <strong>Thành phố Hồ Chí Minh</strong> hôm nay, Anh vẫn giữ nguyên ngọn lửa sáng tạo của một
+                <em>Người sáng tạo nội dung số</em>, lan tỏa điều tích cực bằng sự giản dị và chân thật nhất.
+              </p>
+            </div>
+
+            <div class="value-list">
+              <div class="value-item">
+                <div class="value-num">I</div>
+                <div>
+                  <h3 class="value-title">Chiều Sâu Tri Thức &amp; Ngôn Ngữ</h3>
+                  <p class="value-desc">Nền tảng Ngôn ngữ học tại ĐHTH Quốc gia Odessa (1990) tạo nên góc nhìn tinh tế, văn minh và giàu bản sắc.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-num">II</div>
+                <div>
+                  <h3 class="value-title">Khí Phách Hào Sảng &amp; Yêu Lịch Sử</h3>
+                  <p class="value-desc">Trân trọng cội nguồn dân tộc, yêu những cung đường di tích hào hùng như Ải Chi Lăng và những giá trị bền lâu.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-num">III</div>
+                <div>
+                  <h3 class="value-title">Chân Thành Trong Từng Mối Giao Hảo</h3>
+                  <p class="value-desc">Sống trọng nghĩa tình, luôn giữ nụ cười hiền hòa và sự ấm áp bên gia đình, bạn bè đồng hành qua năm tháng.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-visual">
+            <figure class="art-frame">
+              <div class="art-frame-inner phi-portrait">
+                <img src="./assets/images/moment-02.jpg" class="pos-upper" alt="Anh Tuấn phong độ bên bia di tích lịch sử Ải Chi Lăng, Lạng Sơn" />
+              </div>
+              <figcaption class="frame-caption">
+                “Ải Chi Lăng! Ải Chi Lăng!” — Dáng đứng bản lĩnh giữa núi non hùng vĩ Lạng Sơn.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRANG 3 — NHIỆT HUYẾT & NGUỒN NĂNG LƯỢNG SỐNG (BẤT ĐỐI XỨNG ĐẢO CHIỀU 38.2% : 61.8%) -->
+    <section class="loc-page" data-page="3" aria-label="Trang 3: Nhiệt Huyết và Nguồn Năng Lượng Sống" aria-hidden="true">
+      <article class="editorial-sheet">
+        <div class="golden-split is-reversed">
+          <div class="split-visual">
+            <figure class="art-frame">
+              <div class="art-frame-inner phi-portrait">
+                <img src="./assets/images/moment-01.jpg" class="pos-lower" alt="Anh Tuấn rạng rỡ tại Làng Cù Lần, Đà Lạt" />
+              </div>
+              <figcaption class="frame-caption">
+                Tinh thần tự do, trẻ trung và nguồn năng lượng rạng rỡ giữa rừng thông Đà Lạt.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="split-copy">
+            <div class="eyebrow">Trang Lộc 03 • Nhiệt Huyết &amp; Sắc Màu Cuộc Sống</div>
+            <h2 class="page-h2">Sống Trọn Từng Ngày Với Niềm Vui Giản Dị</h2>
+            <div class="gold-rule"></div>
+
+            <blockquote class="pull-quote">
+              “Good morning — Chúc mọi người ngày mới Bình an, phát tài phát lộc và luôn vui sống mỗi ngày!”
+            </blockquote>
+
+            <div class="body-copy">
+              <p>
+                Điều khiến mọi người luôn yêu quý ở <strong>Anh Tuấn</strong> chính là nguồn năng lượng lạc quan
+                tỏa ra từ những điều gần gũi nhất. Mỗi buổi sáng là lời chúc bình an thân tình gửi đến bạn bè;
+                mỗi buổi trưa là niềm vui vào bếp tự tay chuẩn bị bữa cơm chiên, nồi canh giò heo hay tô nui nóng hổi
+                chăm lo cho tổ ấm với nụ cười hóm hỉnh, yêu đời.
+              </p>
+              <p>
+                Không chỉ ấm áp trong nếp nhà, Anh còn giữ trọn chất phóng khoáng của người yêu dịch chuyển:
+                từ những chuyến đi khám phá <strong>Đà Lạt</strong> mộng mơ, cổ trấn <strong>Ô Trấn Hàng Châu</strong>,
+                ẩm thực đường phố <strong>Đài Bắc</strong>, nét văn hóa <strong>Indonesia</strong>, đến những buổi cuối tuần
+                nâng ly hội ngộ cùng <em>“đôi bạn cùng tiến”</em> và niềm đam mê rong ruổi bên chiếc mô tô đường trường.
+              </p>
+            </div>
+
+            <div class="value-list">
+              <div class="value-item">
+                <div class="value-num">✦</div>
+                <div>
+                  <h3 class="value-title">Lạc Quan &amp; Hóm Hỉnh Mỗi Sớm Mai</h3>
+                  <p class="value-desc">Luôn mở đầu ngày mới bằng năng lượng thiện lành, biến niềm vui nhỏ bé thành động lực lớn cho người xung quanh.</p>
+                </div>
+              </div>
+              <div class="value-item">
+                <div class="value-num">✦</div>
+                <div>
+                  <h3 class="value-title">Đôi Tay Khéo Léo &amp; Đôi Chân Khám Phá</h3>
+                  <p class="value-desc">Yêu căn bếp gia đình, trân trọng hương vị ẩm thực bốn phương và không ngừng trải nghiệm những chân trời mới.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRANG 4 — NHỮNG KHOẢNH KHẮC ĐÁNG NHỚ (PHÒNG TRƯNG BÀY 9 ẢNH + LIGHTBOX) -->
+    <section class="loc-page" data-page="4" aria-label="Trang 4: Những Khoảnh Khắc Đáng Nhớ" aria-hidden="true">
+      <article class="editorial-sheet">
+        <div class="gallery-header">
+          <div>
+            <div class="eyebrow">Trang Lộc 04 • Phòng Trưng Bày Kỷ Niệm</div>
+            <h2 class="page-h2" style="margin-bottom: 0;">9 Khoảnh Khắc Rạng Rỡ Của Anh Tuấn</h2>
+          </div>
+          <p class="body-copy" style="color: var(--ink-muted); font-size: var(--fs-small);">
+            Tuyển chọn 9 khung hình chân thật, sắc nét ghi lại dấu chân du lịch, tình bằng hữu và niềm hạnh phúc sum vầy.
+            <strong>Chạm vào từng bức ảnh</strong> để phóng to thưởng lãm.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="moment-card" type="button"
+            data-title="Làng Cù Lần — Đà Lạt"
+            data-desc="Nụ cười phóng khoáng và phong cách đầy nhiệt huyết của Anh Tuấn giữa đại ngàn rừng thông Tây Nguyên.">
+            <div class="moment-thumb">
+              <span class="moment-badge">01</span>
+              <img src="./assets/images/moment-01.jpg" class="pos-lower" alt="Anh Tuấn tại Làng Cù Lần, Đà Lạt" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Làng Cù Lần — Đà Lạt</h3>
+              <p class="moment-sub">Rạng rỡ giữa đại ngàn thông xanh</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Dấu Ấn Ải Chi Lăng — Lạng Sơn"
+            data-desc="Bản lĩnh và tự hào trước bia di tích lịch sử Ải Chi Lăng giữa non nước hùng vĩ miền biên cương.">
+            <div class="moment-thumb">
+              <span class="moment-badge">02</span>
+              <img src="./assets/images/moment-02.jpg" class="pos-upper" alt="Anh Tuấn bên bia di tích Ải Chi Lăng" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Dấu Ấn Ải Chi Lăng</h3>
+              <p class="moment-sub">Tự hào bên trang sử hào hùng</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Cổ Trấn Ô Trấn — Hàng Châu"
+            data-desc="Hành trình khám phá nét văn hóa ẩm thực và kiến trúc gỗ cổ kính đặc trưng vùng Giang Nam.">
+            <div class="moment-thumb">
+              <span class="moment-badge">03</span>
+              <img src="./assets/images/moment-03.jpg" class="pos-right-upper" alt="Anh Tuấn du lịch Ô Trấn Hàng Châu" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Phố Cổ Ô Trấn</h3>
+              <p class="moment-sub">Trải nghiệm văn hóa Hàng Châu</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Phong Độ Bên Chiến Mã Đường Trường"
+            data-desc="Chất lãng tử, khỏe khoắn và niềm đam mê chinh phục những cung đường mới của Anh Tuấn.">
+            <div class="moment-thumb">
+              <span class="moment-badge">04</span>
+              <img src="./assets/images/moment-04.jpg" class="pos-top-head" alt="Anh Tuấn bên chiếc mô tô đường trường" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Đam Mê Cung Đường</h3>
+              <p class="moment-sub">Phong độ bên mô tô đường trường</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Mùa Lễ Hội Ấm Áp Bên Bạn Thân"
+            data-desc="Khoảnh khắc Giáng sinh ngập tràn tiếng cười và tình bằng hữu gắn bó bền chặt.">
+            <div class="moment-thumb">
+              <span class="moment-badge">05</span>
+              <img src="./assets/images/moment-05.jpg" class="pos-upper" alt="Anh Tuấn cùng bạn bên cây thông Giáng sinh" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Sắc Màu Giáng Sinh</h3>
+              <p class="moment-sub">Tiếng cười ấm áp cùng bạn hiền</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Hội Ngộ Cuối Tuần Thân Tình"
+            data-desc="Nâng ly chúc nhau sức khỏe, bình an — giữ trọn vẹn nghĩa tình bạn hữu giữa lòng Quận 5.">
+            <div class="moment-thumb">
+              <span class="moment-badge">06</span>
+              <img src="./assets/images/moment-06.jpg" class="pos-left-upper" alt="Anh Tuấn nâng ly gặp mặt bạn bè cuối tuần" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Hội Ngộ Cuối Tuần</h3>
+              <p class="moment-sub">Nâng ly chúc nhau bình an</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Bình An Trước Trân Bảo Phật Sơn"
+            data-desc="Khoảnh khắc tay trong tay an nhiên, hướng về sự thanh tịnh và hạnh phúc vẹn tròn.">
+            <div class="moment-thumb">
+              <span class="moment-badge">07</span>
+              <img src="./assets/images/moment-07.jpg" class="pos-center" alt="Tay trong tay trước Trân Bảo Phật Sơn" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Trân Bảo Phật Sơn</h3>
+              <p class="moment-sub">Tay trong tay vẹn tròn an nhiên</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Hàng Cây Nắng Vàng Bên Gia Đình"
+            data-desc="Kỷ niệm sum vầy quý giá — tay nắm chặt tay sải bước dưới hàng cây mùa đông rực nắng.">
+            <div class="moment-thumb">
+              <span class="moment-badge">08</span>
+              <img src="./assets/images/moment-08.jpg" class="pos-family" alt="Anh Tuấn cùng gia đình dạo bước dưới hàng cây nắng vàng" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Sum Vầy Gia Đình</h3>
+              <p class="moment-sub">Bước chân ấm áp dưới nắng vàng</p>
+            </div>
+          </button>
+
+          <button class="moment-card" type="button"
+            data-title="Nụ Cười An Yên Giữa Sắc Xanh"
+            data-desc="Ánh mắt hiền hòa, nụ cười điềm đạm lan tỏa bình an đến mọi người xung quanh.">
+            <div class="moment-thumb">
+              <span class="moment-badge">09</span>
+              <img src="./assets/images/moment-09.jpg" class="pos-upper" alt="Chân dung nụ cười an yên của Anh Tuấn" loading="lazy" />
+            </div>
+            <div class="moment-meta">
+              <h3 class="moment-title">Nụ Cười An Yên</h3>
+              <p class="moment-sub">Điềm đạm, thân tình và lạc quan</p>
+            </div>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRANG 5 — LỜI CHÚC TRI ÂN THÂN GỬI ANH TUẤN (BẤT ĐỐI XỨNG 38.2% : 61.8%) -->
+    <section class="loc-page" data-page="5" aria-label="Trang 5: Lời Chúc Tri Ân Thân Gửi Anh Tuấn" aria-hidden="true">
+      <article class="editorial-sheet">
+        <div class="golden-split is-reversed">
+          <div class="split-visual">
+            <figure class="art-frame">
+              <div class="art-frame-inner phi-portrait">
+                <img src="./assets/images/moment-09.jpg" class="pos-upper" alt="Nụ cười điềm đạm của Anh Lê Tuấn" />
+              </div>
+              <figcaption class="frame-caption">
+                Kính chúc Anh Tuấn luôn giữ nụ cười an nhiên và nguồn sức sống dồi dào.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="split-copy">
+            <div class="eyebrow">Trang Lộc 05 • Lời Chúc Tri Ân</div>
+            <h2 class="page-h2">Gửi Trọn Tâm Tình Đến Anh Tuấn</h2>
+            <div class="gold-rule"></div>
+
+            <div class="poem-box">
+              <div class="poem-label">✦ Vần Thơ Chúc Lộc Từ Ngân Đỗ ✦</div>
+              <p class="poem-stanza">
+                Từ đất Cảng vươn ra trời Odessa,<br />
+                Khúc thanh niên sôi nổi vẫn ngân nga.<br />
+                Bản lĩnh sáng, tâm trong và chân thật,<br />
+                Nụ cười hiền ấm áp mọi phương xa.
+              </p>
+              <p class="poem-stanza">
+                Chúc Anh Tuấn dồi dào muôn sức khỏe,<br />
+                Vững bước đi trên vạn nẻo thành công.<br />
+                Gia đạo ấm, an vui từng sớm tối,<br />
+                Mãi rạng ngời nhiệt huyết tựa nắng hồng!
+              </p>
+              <div class="poem-signature">
+                Trân trọng gửi trao đến Anh — Ngân Đỗ
+              </div>
+            </div>
+
+            <div class="body-copy" style="margin-top: 24px;">
+              <p>
+                Xin chúc <strong>Anh Tuấn</strong> luôn mạnh khỏe, tinh thần thư thái, công việc hanh thông và
+                gặt hái thật nhiều thành tựu mới. Mong rằng mỗi khi giai điệu <em>“Thời thanh niên sôi nổi”</em>
+                cất lên, Anh sẽ luôn mỉm cười nhớ về những tháng năm rực rỡ và cảm nhận trọn vẹn tình cảm trân quý
+                từ những người bạn, người em luôn dõi theo và ủng hộ Anh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRANG 6 — KẾT NỐI FACEBOOK & LỜI HẸN ĐỒNG HÀNH (CÂN BẰNG ĐỐI XỨNG) -->
+    <section class="loc-page" data-page="6" aria-label="Trang 6: Kết Nối Facebook và Lời Hẹn Đồng Hành" aria-hidden="true">
+      <article class="editorial-sheet connect-sheet">
+        <div class="connect-inner">
+          <div class="eyebrow is-centered">Trang Lộc 06 • Kết Nối &amp; Đồng Hành</div>
+          <h2 class="page-h2">Kết Nối Trọn Vẹn — Lời Hẹn Đồng Hành</h2>
+          <div class="gold-rule is-centered"></div>
+
+          <div class="body-copy" style="margin-bottom: 24px;">
+            <p>
+              Cảm ơn <strong>Anh Tuấn</strong> đã dành thời gian thưởng lãm trọn vẹn <strong>6 Trang Lộc</strong>
+              trong món quà nhỏ này. Chúc cho tình cảm quý mến và những cơ duyên tốt đẹp giữa chúng ta sẽ ngày
+              càng bền chặt, cùng lan tỏa thêm thật nhiều năng lượng bình an và thành công trong chặng đường phía trước.
+            </p>
+          </div>
+
+          <div>
+            <a class="btn-fb-connect" href="https://www.facebook.com/le.tuan.880922" target="_blank" rel="noopener">
+              <span>✦</span>
+              <span>Kết nối Facebook Chính Chủ</span>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="gift-message-plaque">
+            <p class="gift-message-exact">Món quà gửi tặng đến Anh Tuấn - Chúc Anh Tuấn sức khoẻ và thành công _ Ngân Đỗ _ 0902.65.2225</p>
+            <div class="quick-actions">
+              <a class="btn-outline-jade" href="https://zalo.me/0902652225" target="_blank" rel="noopener">
+                <span>💬</span>
+                <span>Nhắn Zalo Ngân Đỗ</span>
+              </a>
+              <button class="btn-outline-jade" type="button" data-copy-phone="0902.65.2225">
+                <span>📋</span>
+                <span>Sao chép 0902.65.2225</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       THANH CHUYỂN TRANG TRƯỚC / SAU
+       ====================================================================== -->
+  <nav class="book-nav-bar" aria-label="Chuyển trang trước và sau">
+    <button id="btnPrevPage" class="nav-arrow-btn" type="button" disabled>
+      <span>←</span>
+      <span>Trang Trước</span>
+    </button>
+
+    <div id="pageIndicator" class="page-indicator-text">
+      Trang <span>1 / 6</span> — Chào Đón &amp; Chân Dung Tỏa Sáng
+    </div>
+
+    <button id="btnNextPage" class="nav-arrow-btn" type="button">
+      <span>Trang Tiếp</span>
+      <span>→</span>
+    </button>
+  </nav>
+
+  <!-- ======================================================================
+       CHÂN TRANG TOÀN BỘ WEBSITE (FOOTER — GIỮ NGUYÊN CHÍNH XÁC TỪNG KÝ TỰ)
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-exact-message">Món quà gửi tặng đến Anh Tuấn - Chúc Anh Tuấn sức khoẻ và thành công _ Ngân Đỗ _ 0902.65.2225</p>
+
+      <div class="footer-actions">
+        <a class="footer-btn" href="https://zalo.me/0902652225" target="_blank" rel="noopener">
+          <span>💬</span>
+          <span>Mở Zalo: 0902.65.2225</span>
+        </a>
+        <button class="footer-btn" type="button" data-copy-phone="0902.65.2225">
+          <span>📋</span>
+          <span>Sao chép số điện thoại</span>
+        </button>
+        <a class="footer-btn" href="https://www.facebook.com/le.tuan.880922" target="_blank" rel="noopener">
+          <span>🌐</span>
+          <span>Facebook Anh Tuấn</span>
+        </a>
+      </div>
+
+      <p class="footer-music-credit">
+        ♪ Nhạc nền: “Thời thanh niên sôi nổi” — Bản tiếng Nga gốc (Песня о тревожной молодости)
+      </p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       LIGHTBOX PHÓNG TO ẢNH KỶ NIỆM (TRANG 4)
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Xem ảnh kỷ niệm phóng to">
+    <div class="lightbox-dialog">
+      <div class="lightbox-img-wrap">
+        <img id="lbImg" src="" alt="" />
+      </div>
+      <div class="lightbox-caption-bar">
+        <div>
+          <h3 id="lbTitle" class="lightbox-title"></h3>
+          <p id="lbDesc" class="lightbox-desc"></p>
+        </div>
+        <div class="lightbox-controls">
+          <button id="lbPrev" class="lb-btn" type="button" aria-label="Ảnh trước">‹</button>
+          <button id="lbNext" class="lb-btn" type="button" aria-label="Ảnh tiếp theo">›</button>
+          <button id="lbClose" class="lb-btn" type="button" aria-label="Đóng hộp xem ảnh">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
